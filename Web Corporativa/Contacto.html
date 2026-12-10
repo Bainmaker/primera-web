@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - DAM-XFP</title>
+
+    <style>
+        /* Esto es un comentario dentro de CSS */
+
+        /*
+        selector {
+            propiedad1: valor1;
+            propiedad2: valor2;
+        }
+        */
+
+        label {
+            display: block;
+            margin: 1em 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Contacto</h1>
+    </header>
+
+    <nav>
+        <!-- Contenedor del menú de navegación del sitio -->
+        <ul>
+            <li><a href="index.html">index</a></li>
+            <li><a href="Nosotros.html">nosotros</a></li>
+            <li><a href="Servicios.html">servicios</a></li>
+            <li><a href="Contacto.html">contacto</a></li>
+            <li><a href="Tecnologia.html">tecnología</a></li>
+            <li><a href="Noticias.html">noticias</a></li>
+            <li><a href="Proyectos.html">proyectos</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Contenido principal del documento -->
+
+        <section>
+            <h2>Formulario de contacto</h2>
+
+            <form method="get" action="recoger-formulario.php"
+                  oninput="rango_valor.value = rango.value">
+
+                <!--
+                action: destino de los datos del formulario.
+
+                method: forma en que se envían los datos.
+
+                GET: envía los datos a través de la URL.
+                Los datos son visibles a simple vista.
+
+                POST: envía los datos en el cuerpo de la petición HTTP.
+                Los datos no son visibles en la URL.
+
+                POST no es seguro por sí solo.
+                Para datos confidenciales debemos utilizar HTTPS.
+                -->
+
+                <label for="nombre">Nombre *
+                    <input id="nombre" name="nombre_cliente"
+                           type="text" placeholder="Ej. Christian"
+                           required>
+                </label>
+
+                <!--
+                id: identificador único de la etiqueta.
+                name: nombre de la variable que enviamos.
+                type: tipo de dato que recoge.
+                placeholder: texto de ayuda visual.
+                -->
+
+                <label for="contrasena">Contraseña *
+                    <input id="contrasena" name="pass"
+                           type="password">
+                </label>
+
+                <label for="email">Correo electrónico *
+                    <input id="email" name="email"
+                           type="email"
+                           placeholder="Ej. usuario@dominio.com"
+                           required>
+                </label>
+
+                <label for="web">Página web
+                    <input id="web" name="web"
+                           type="url"
+                           placeholder="Ej. https://www.dominio.com">
+                </label>
+
+                <label for="telefono">Teléfono
+                    <input id="telefono" name="telefono"
+                           type="tel"
+                           placeholder="Ej. +34 123 456 789"
+                           maxlength="9" minlength="9">
+                </label>
+
+                <label for="edad">Edad
+                    <input id="edad" name="edad"
+                           type="number" min="0"
+                           max="120" step="10">
+                </label>
+
+                <label for="rango">Rango de edad
+                    <input id="rango" name="rango_edad"
+                           type="range" min="0" max="120"
+                           step="10" value="50">
+
+                    <output id="rango_valor"
+                            name="rango_valor"
+                            for="rango">50</output>
+                </label>
+
+                <fieldset>
+                    <legend>Fecha y Hora</legend>
+
+                    <label for="fecha">Fecha
+                        <input id="fecha"
+                               name="fecha_nacimiento"
+                               type="date">
+                    </label>
+
+                    <label for="hora">Hora
+                        <input id="hora"
+                               name="hora_cita"
+                               type="time">
+                    </label>
+
+                    <!--
+                    datetime
+                    datetime-local
+                    month
+                    week
+                    -->
+                </fieldset>
+
+                <fieldset>
+                    <legend>Selectores</legend>
+
+                    <label for="lm">LM
+                        <input id="lm" name="lm"
+                               type="checkbox" value="true">
+                    </label>
+
+                    <label for="Prog">PROG
+                        <input id="Prog" name="Prog"
+                               type="checkbox" value="true">
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Opciones alternativas y excluyentes</legend>
+
+                    <p>Título</p>
+
+                    <label for="tit_asir">
+                        <input id="tit_asir" name="titulo"
+                               type="radio" value="ASIR">
+                        ASIR
+                    </label>
+
+                    <label for="tit_dam">
+                        <input id="tit_dam" name="titulo"
+                               type="radio" value="DAM">
+                        DAM
+                    </label>
+
+                    <label for="tit_daw">
+                        <input id="tit_daw" name="titulo"
+                               type="radio" value="DAW">
+                        DAW
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Opciones alternativas y excluyentes</legend>
+
+                    <p>Curso</p>
+
+                    <label for="curso1">
+                        <input id="curso1" name="curso"
+                               type="radio" value="1">
+                        1º
+                    </label>
+
+                    <label for="curso2">
+                        <input id="curso2" name="curso"
+                               type="radio" value="2">
+                        2º
+                    </label>
+                </fieldset>
+
+                <br>
+
+                <textarea name="area_texto"
+                          id="area_texto"
+                          cols="40" rows="10"></textarea>
+
+                <br>
+
+                <label for="lenguajes">Lenguajes:</label>
+
+                <select id="lenguajes" name="lenguajes">
+                    <!-- size="6" multiple -->
+
+                    <optgroup label="frontend">
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="javascript">JavaScript</option>
+                    </optgroup>
+
+                    <optgroup label="backend">
+                        <option value="php">PHP</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                        <option value="bash">Bash</option>
+                        <option value="cplus">C++</option>
+                        <option value="csharp">C#</option>
+                    </optgroup>
+                </select>
+
+                <br>
+
+                <label for="herramienta">Herramientas:</label>
+
+                <input id="herramienta" name="herramienta"
+                       type="text" list="herramientas">
+
+                <datalist id="herramientas">
+                    <option value="XAMPP">
+                    <option value="DBViewer">
+                    <option value="IntelliJ">
+                    <option value="Git">
+                    <option value="GitHub">
+                    <option value="MySQL">
+                </datalist>
+
+                <br>
+
+                <input type="submit" value="Enviar">
+
+                <!--
+                GET:
+                http://127.0.0.1:5500/recoger-formulario.php?nombre_cliente=Pepito
+
+                POST:
+                http://127.0.0.1:5500/recoger-formulario.php
+
+                GET:
+                http://127.0.0.1:5500/recoger-formulario.php?nombre_cliente=Pepito&pass=1234
+                -->
+
+            </form>
+
+            <!-- Segundo ejemplo de RANGE: Edad -->
+
+            <form oninput="rango_valor2.value = rango2.value">
+
+                <label for="rango2">Edad:</label>
+
+                <input type="range" id="rango2"
+                       name="rango_edad2"
+                       min="0" max="120"
+                       step="10" value="50">
+
+                <output id="rango_valor2"
+                        name="rango_valor2"
+                        for="rango2">50</output>
+
+            </form>
+
+            <!-- Tercer ejemplo de RANGE: Volumen -->
+
+            <form oninput="resultado.value = volumen.value">
+
+                <label for="volumen">Volumen:</label>
+
+                <input type="range" id="volumen"
+                       name="volumen"
+                       min="0" max="100"
+                       value="50">
+
+                <output name="resultado"
+                        for="volumen">50</output>
+
+            </form>
+
+        </section>
+
+        <section>
+            <h2>Información de contacto</h2>
+
+            <p>
+                Para más información, puede contactarnos
+                a través de los siguientes medios:
+            </p>
+
+            <ul>
+                <li><strong>Dirección:</strong> Calle Principal, 123, Ciudad</li>
+                <li><strong>Teléfono:</strong> +1 (123) 456-7890</li>
+                <li><strong>Email:</strong> info@pegote.com</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Ubicación</h2>
+
+            <!-- Insertamos un Google Maps -->
+
+            <p>Estamos ubicados en la siguiente dirección:</p>
+
+            <address>
+                Calle Principal, 123<br>
+                Ciudad, País<br>
+                Teléfono: +1 (123) 456-7890
+            </address>
+        </section>
+
+    </main>
+
+</body>
+</html>

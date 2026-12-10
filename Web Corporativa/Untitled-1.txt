@@ -1,0 +1,9 @@
+
+GET:
+http://127.0.0.1:5500/recoger-formulario.php?nombre_cliente=Pepito
+
+POST:
+http://127.0.0.1:5500/recoger-formulario.php
+
+GET:
+http://127.0.0.1:5500/recoger-formulario.php?nombre_cliente=Pepito&password=1234
